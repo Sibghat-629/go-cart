@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@layer components {
+    @keyframes marqueeScroll {
+        0% {
+            transform: translateX(0%);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+}
+
+@layer base {
+    button {
+        cursor: pointer;
+    }
+
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+:root {
+    --color-bg:  #0f172a;
+    --color-foreground: #0f172a;
+    --accent-500: #10b981;
+    --accent-400: #34d399;
+    --muted-700: #64748b;
+    --radius-md: 12px;
+}
+
+/* small utility animations and components for UI polish */
+@layer components {
+    .fade-in {
+        animation: fadeIn 420ms ease-out both;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(6px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-cta {
+        @apply inline-flex items-center gap-3 bg-slate-800 text-white font-semibold rounded-md;
+        padding: 0.65rem 1.25rem;
+        transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+    }
+    .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(15,23,42,0.12); }
+
+    .card-soft {
+        background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.0));
+        border-radius: var(--radius-md);
+    }
+}
